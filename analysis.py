@@ -8,6 +8,19 @@ import os
 import pandas as pd 
 
 
+def getNodeValue(node):
+    if isinstance(node, ast.Constant):
+        return node.value
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        if isinstance(node.operand, ast.Constant) and isinstance(node.operand.value, (int, float)):
+            if isinstance(node.op, ast.USub):
+                return -node.operand.value
+            return node.operand.value
+    return ''
+
+
 def getBinOpDetails(assiTarget, assiValue, element_type = 'SINGLE_ASSIGNMENT' ): 
     '''
     Takes care of element_type = 'SINGLE_ASSIGNMENT', such as, a = 5. Returns an AST node in the form 
@@ -24,13 +37,12 @@ def getBinOpDetails(assiTarget, assiValue, element_type = 'SINGLE_ASSIGNMENT' ):
     if isinstance(assiValue, ast.BinOp):
         operands =  assiValue.left , assiValue.right 
         for op_ in operands:
-            if(isinstance( op_ , ast.Name ) ):
-                rhs_var = rhs_var + "," + op_.id 
+            op_value = getNodeValue(op_)
+            if op_value != '':
+                rhs_var = rhs_var + "," + str(op_value)
                 # print("Operand:" + op_.id ) 
-    #elif isinstance(assiValue, ast.Num):
-    elif isinstance(assiValue, ast.Constant):
-        #rhs_var = assiValue.n 
-        rhs_var = assiValue.value
+    else:
+        rhs_var = getNodeValue(assiValue)
     if len(lhs_var) > 0:
         var_assignment_list = [( lhs_var, rhs_var , element_type  ) ]
     return var_assignment_list
@@ -57,8 +69,7 @@ def getTupAssiDetails(assiTargets, assiValue, element_type = 'TUPLE_ASSIGNMENT' 
                 var_value = ''
 
                 # Handle value
-                if isinstance(value, ast.Constant):      # Python 3.8+
-                    var_value = value.value
+                var_value = getNodeValue(value)
                 # Handle variable name
                 if isinstance(name, ast.Name):
                     var_name = name.id
