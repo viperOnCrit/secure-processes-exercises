@@ -275,7 +275,7 @@ def checkFlow(data, code):
        func_var_df  = pd.DataFrame( funcvarList, columns =['LHS', 'RHS', 'TYPE']   )
        print(func_var_df.head())
        info_df_list = [var_df, call_df, func_def_df, func_var_df]
-       trackTaint( data , info_df_list ) 
+       print(trackTaint( data , info_df_list ))
 
 
        
@@ -283,5 +283,5 @@ def checkFlow(data, code):
 
 if __name__=='__main__':
     input_program = 'calc.py' 
-    data2track    = 100
-    checkFlow( data2track, input_program )
+    data2track    = 1000
+    checkFlow(data2track, input_program)
