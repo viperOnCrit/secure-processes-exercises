@@ -1,4 +1,4 @@
-def simpleCalculator(v1, v2, operation):
+def simpleCalculator(v1=800, v2=100, operation='+'):
     res = 0 
     if operation=='+':
         res = v1 + v2 
@@ -8,6 +8,6 @@ def simpleCalculator(v1, v2, operation):
 
 
 if __name__=='__main__':
-    val1, val2, op = 1000, -100, '+'
+    val1, val2, op = 800, 100, '+'
     data = simpleCalculator(val1, val2, op)
     print('Value#1:{} \nValue#2:{} \nOperation:{} \nResult:{}'.format( val1, val2,  op, data  ) )

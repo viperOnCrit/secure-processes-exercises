@@ -177,9 +177,72 @@ def getFunctionDefinitions(path2program):
 def trackTaint(val2track, df_list_param): 
     var_, call_, func_def, func_var = df_list_param[0], df_list_param[1], df_list_param[2], df_list_param[3]
     
-    #TODO: Complete this method so that the output is 1000->val1->v1->res  
+    flow_parts = [str(val2track)]
+
+    # Step 1: find the variable assigned the taint value
+    var_match = var_[var_['RHS'] == val2track]
+    if var_match.empty:
+        return '->'.join(flow_parts)
+    var_name = var_match.iloc[0]['LHS']
+    flow_parts.append(var_name)
+
+    # Step 2: find the function call where this variable is passed as an argument
+    call_match = call_[call_['ARG_NAME'] == var_name]
+    if call_match.empty:
+        return '->'.join(flow_parts)
+    func_name = call_match.iloc[0]['FUNC_NAME']
+    arg_type  = call_match.iloc[0]['TYPE']
+    if ':' not in arg_type:
+        return '->'.join(flow_parts)
+    arg_pos = arg_type.split(':')[1]
+
+    # Step 3: find the matching parameter name in the function definition
+    func_def_match = func_def[(func_def['FUNC_NAME'] == func_name) &
+                               (func_def['TYPE'] == 'FUNC_DEFI:' + arg_pos)]
+    if func_def_match.empty:
+        return '->'.join(flow_parts)
+    param_name = func_def_match.iloc[0]['ARG_NAME']
+    flow_parts.append(param_name)
+
+    # Step 4: find the variable inside the function that uses this parameter
+    func_var_match = func_var[func_var['RHS'].astype(str).apply(lambda x: param_name in x.split(','))]
+    if func_var_match.empty:
+        return '->'.join(flow_parts)
+    result_var = func_var_match.iloc[0]['LHS']
+    flow_parts.append(result_var)
+
+    return '->'.join(flow_parts)
     
 
+
+
+def parseTree(result):
+    code = 'calc.py'
+    with open( code ) as f:
+        full_tree = ast.parse( f.read() )
+    fullVarList  = getVariables( full_tree, 'VAR_ASSIGNMENT' )
+    call_list    = getFunctionAssignments( full_tree )
+    funcDefList, funcvarList = getFunctionDefinitions( code )
+
+    var_df      = pd.DataFrame( fullVarList,  columns=['LHS', 'RHS', 'TYPE'] )
+    call_df     = pd.DataFrame( call_list,    columns=['LHS', 'FUNC_NAME', 'ARG_NAME', 'TYPE'] )
+    func_def_df = pd.DataFrame( funcDefList,  columns=['FUNC_NAME', 'ARG_NAME', 'TYPE'] )
+    func_var_df = pd.DataFrame( funcvarList,  columns=['LHS', 'RHS', 'TYPE'] )
+
+    info_df_list = [var_df, call_df, func_def_df, func_var_df]
+
+    # Identify the taint value: the second function-call argument's value in var_df
+    call_arg2 = call_df[call_df['TYPE'] == 'FUNC_CALL_ARG:2']
+    if call_arg2.empty:
+        return ''
+    arg_name  = call_arg2.iloc[0]['ARG_NAME']
+    var_match = var_df[var_df['LHS'] == arg_name]
+    if var_match.empty:
+        return ''
+    taint_val = var_match.iloc[0]['RHS']
+
+    flow = trackTaint( taint_val, info_df_list )
+    return flow + '->' + str(result)
 
 
 def checkFlow(data, code):
@@ -220,5 +283,5 @@ def checkFlow(data, code):
 
 if __name__=='__main__':
     input_program = 'calc.py' 
-    data2track    = 1000
+    data2track    = 100
     checkFlow( data2track, input_program )
