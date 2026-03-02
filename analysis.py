@@ -143,10 +143,23 @@ def giveVarsInIf(body_):
                         var_list = var_list + bin_res
                     if len(tup_res) > 0: 
                         var_list = var_list + tup_res 
-        elif 'orelse' in assign_dict:
+                elif isinstance(bod_elem, (ast.IfExp, ast.If)):
+                    var_list = var_list + giveVarsInIf(bod_elem)
+        if 'orelse' in assign_dict:
             orlesebody  = assign_dict['orelse'] 
-            # print(orlesebody) 
-            var_list =  giveVarsInIf( orlesebody ) 
+            if isinstance(orlesebody, list):
+                for else_elem in orlesebody:
+                    if isinstance(else_elem, ast.Assign):
+                        assignDict = else_elem.__dict__
+                        bin_res, tup_res = getCommonAssiDetails(assignDict, 'FUNC_VAR_ASSIGNMENT')
+                        if len(bin_res) > 0:
+                            var_list = var_list + bin_res
+                        if len(tup_res) > 0:
+                            var_list = var_list + tup_res
+                    elif isinstance(else_elem, (ast.IfExp, ast.If)):
+                        var_list = var_list + giveVarsInIf(else_elem)
+            elif isinstance(orlesebody, (ast.IfExp, ast.If)):
+                var_list = var_list + giveVarsInIf(orlesebody)
         return var_list 
     else: 
         return var_list 
@@ -257,35 +270,49 @@ def parseTree(result):
 
 
 def checkFlow(data, code):
-    full_tree = None 
-    if os.path.exists( code ):
-       full_tree = ast.parse( open( code  ).read() ) 
-       print("printing full tree type",type(full_tree))
-       # First let us obtain the variables in forms of expressions 
-       fullVarList = getVariables(full_tree, 'VAR_ASSIGNMENT')
-       #print("Full Var list", fullVarList)
-       # Next let us get function invocations by looking into function calls
-       ### Function call return values are assigned to a variable from where it
-       ## was called
-       call_list = getFunctionAssignments( full_tree )
-       #print("Observing call_list ", call_list) 
-       # Now let us look into the body of the function and see of the parameter is used
-       funcDefList, funcvarList = getFunctionDefinitions( code  )      
-       #print(funcDefList)
-       #print("Function var list", funcvarList)
-       #For the workshop please use fullVarList, call_list, funcDefList, funcvarList
-       # Then print a path like the following: 
-       # 1000->input1->val1->v1->res 
-       var_df       = pd.DataFrame( fullVarList, columns =['LHS', 'RHS', 'TYPE']  )
-       print(var_df.head())
-       call_df      = pd.DataFrame( call_list, columns =['LHS', 'FUNC_NAME', 'ARG_NAME', 'TYPE']   )
-       print(call_df.head())
-       func_def_df  = pd.DataFrame( funcDefList, columns =['FUNC_NAME', 'ARG_NAME', 'TYPE']   )
-       print(func_def_df.head())
-       func_var_df  = pd.DataFrame( funcvarList, columns =['LHS', 'RHS', 'TYPE']   )
-       print(func_var_df.head())
-       info_df_list = [var_df, call_df, func_def_df, func_var_df]
-       print(trackTaint( data , info_df_list ))
+    if not os.path.exists(code):
+        return ''
+
+    full_tree = ast.parse(open(code).read())
+
+    fullVarList = getVariables(full_tree, 'VAR_ASSIGNMENT')
+    call_list = getFunctionAssignments(full_tree)
+    funcDefList, funcvarList = getFunctionDefinitions(code)
+
+    var_df = pd.DataFrame(fullVarList, columns=['LHS', 'RHS', 'TYPE'])
+    call_df = pd.DataFrame(call_list, columns=['LHS', 'FUNC_NAME', 'ARG_NAME', 'TYPE'])
+    func_def_df = pd.DataFrame(funcDefList, columns=['FUNC_NAME', 'ARG_NAME', 'TYPE'])
+    func_var_df = pd.DataFrame(funcvarList, columns=['LHS', 'RHS', 'TYPE'])
+    info_df_list = [var_df, call_df, func_def_df, func_var_df]
+
+    flow = trackTaint(data, info_df_list)
+
+    result_value = ''
+    call_rows = call_df[call_df['TYPE'].astype(str).str.startswith('FUNC_CALL_ARG:')]
+    if not call_rows.empty:
+        first_func = call_rows.iloc[0]['FUNC_NAME']
+        ordered_rows = call_rows[call_rows['FUNC_NAME'] == first_func].copy()
+        ordered_rows['ARG_POS'] = ordered_rows['TYPE'].astype(str).str.split(':').str[1].astype(int)
+        ordered_rows = ordered_rows.sort_values('ARG_POS')
+
+        args = []
+        for _, row in ordered_rows.iterrows():
+            var_name = row['ARG_NAME']
+            match = var_df[var_df['LHS'] == var_name]
+            if match.empty:
+                args = []
+                break
+            args.append(match.iloc[0]['RHS'])
+
+        if len(args) > 0:
+            calc_namespace = {}
+            exec(open(code).read(), calc_namespace)
+            if first_func in calc_namespace and callable(calc_namespace[first_func]):
+                result_value = calc_namespace[first_func](*args)
+
+    if result_value == '':
+        return flow
+    return flow + '->' + str(result_value)
 
 
        
@@ -294,4 +321,4 @@ def checkFlow(data, code):
 if __name__=='__main__':
     input_program = 'calc.py' 
     data2track    = -100
-    checkFlow(data2track, input_program)
+    print(checkFlow(data2track, input_program))
