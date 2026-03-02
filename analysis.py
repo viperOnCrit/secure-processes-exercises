@@ -249,7 +249,6 @@ def checkFlow(data, code):
     full_tree = None 
     if os.path.exists( code ):
        full_tree = ast.parse( open( code  ).read() ) 
-       print("printing full tree", full_tree) 
        print("printing full tree type",type(full_tree))
        # First let us obtain the variables in forms of expressions 
        fullVarList = getVariables(full_tree, 'VAR_ASSIGNMENT')
@@ -283,5 +282,5 @@ def checkFlow(data, code):
 
 if __name__=='__main__':
     input_program = 'calc.py' 
-    data2track    = 1000
+    data2track    = -100
     checkFlow(data2track, input_program)
