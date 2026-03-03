@@ -185,7 +185,7 @@ def getFunctionDefinitions(path2program):
                         for arg_ in args:
                             call_sequence_ls.append( (func_name, arg_.__dict__['arg'], 'FUNC_DEFI:' + str(arg_index) ) )
                             arg_index = arg_index + 1
-                    # print(func_body_parts)
+                    #print(func_body_parts)
                     for body_ in func_body_parts:
                         assign_dict = body_.__dict__ 
                         if (isinstance( body_, ast.Assign )):
@@ -274,7 +274,7 @@ def checkFlow(data, code):
         return ''
 
     full_tree = ast.parse(open(code).read())
-
+    print("printing full tree type",type(full_tree))
     fullVarList = getVariables(full_tree, 'VAR_ASSIGNMENT')
     call_list = getFunctionAssignments(full_tree)
     funcDefList, funcvarList = getFunctionDefinitions(code)
@@ -284,9 +284,11 @@ def checkFlow(data, code):
     func_def_df = pd.DataFrame(funcDefList, columns=['FUNC_NAME', 'ARG_NAME', 'TYPE'])
     func_var_df = pd.DataFrame(funcvarList, columns=['LHS', 'RHS', 'TYPE'])
     info_df_list = [var_df, call_df, func_def_df, func_var_df]
-
+    print(var_df.head())
+    print(call_df.head())
+    print(func_def_df.head())
+    print(func_var_df.head())
     flow = trackTaint(data, info_df_list)
-
     result_value = ''
     call_rows = call_df[call_df['TYPE'].astype(str).str.startswith('FUNC_CALL_ARG:')]
     if not call_rows.empty:
