@@ -1,4 +1,4 @@
-def simpleCalculator(v1=1000, v2=-100, operation='+'):
+def simpleCalculator(v1, v2, operation='+'):
     res = 0 
     if operation=='+':
         res = v1 + v2 
