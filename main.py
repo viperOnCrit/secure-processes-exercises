@@ -23,13 +23,19 @@ def isHas777(user):
     return False
 # - 2.iii. The number of users who has `444` permission for all files
     # isAll444(user)
+def isAll444(user):
+    for i in range(1,len(user)):
+        if user[i] != 444:
+            return False
+    return True
         # if one is not 444, instantly stop and return false
         # else if all complete, return true
 # - 2.iv. The number of users who has `444` permission for at least with one file
-        # isHas444(user)
-            # start with var set to false, 
-            # if one is 444, set to true 
-            # return var
+def isHas444(user):
+    for i in range(1,len(user)):
+        if user[i] == 444:
+            return True
+    return False
 # - 2.v. The number of users who has read permission for at least one file ASK TEACH IF THIS IS 444
         # (1 is x, 2 is w, 4 is r)
         # isReadPerms(user)
