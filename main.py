@@ -15,13 +15,12 @@ def isAll777(user):
         if user[i] != 777:
             return False
     return True
-        # if is not 444, instantly stop and return false
-        # else if all complete, return true
 # - 2.ii. The number of users who has `777` permission for at least with one file   
-    # isHas777(user)
-            # start with var set to false, 
-            # if one is 777, set to true 
-            # return var
+def isHas777(user):
+    for i in range(1,len(user)):
+        if user[i] == 777:
+            return True
+    return False
 # - 2.iii. The number of users who has `444` permission for all files
     # isAll444(user)
         # if one is not 444, instantly stop and return false
