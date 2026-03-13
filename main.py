@@ -1,3 +1,12 @@
+# claude recommended openpyxl and gave me the basic pasring function
+from openpyxl import load_workbook
+
+wb = load_workbook("data.xlsx")
+ws = wb.active
+
+for row in ws.iter_rows(values_only=True):
+    print(row)
+
 # 1. Write a function/method to read the data in `data.xlsx` using a standard library 
 # 2. Using the data answer the following queries: 
 # - 2.i. The number of users who has `777` permission for all files
