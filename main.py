@@ -1,7 +1,7 @@
 
 from openpyxl import load_workbook
 # 1. Write a function/method to read the data in `data.xlsx` using a standard library 
-# claude recommended openpyxl and gave me the basic pasring function
+# claude recommended openpyxl and gave me the basic parsing function
 def openFile(fileName):
     wb = load_workbook(fileName)
     return wb.active
@@ -43,8 +43,12 @@ def isHas444(user):
             # if one is not blank, set to true 
             # return var
 # - 2.vi. The number of users who has NO permission for all files
-        # isNoPerms(user)
-        # if one is not 000, instantly stop and return false
+def isNoPerms(user):
+    for i in range(1,len(user)):
+        if user[i] != None:
+            return False
+    return True
+        # if one is not none, instantly stop and return false
         # else if all complete, return true    
 # 3. Construct a hashmap to store the users' and their access control permissions for users who have permission for at least 2 files. 
 # 4. Export the hashmap to a YAML file.  
@@ -53,5 +57,4 @@ def isHas444(user):
 
 worksheet = openFile("data.xlsx")
 for row in worksheet.iter_rows(values_only=True):
-    if (row[0] == 'u116'):
-        print(str(row) + str(isAll777(row)))
+    print(str(row) + str(isAll777(row)))
