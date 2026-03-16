@@ -38,7 +38,17 @@ def isHas444(user):
     return False
 # - 2.v. The number of users who has read permission for at least one file (test for 555, 444, and 777)
         # (1 is x, 2 is w, 4 is r)
-    # isReadPerms(user)
+def isReadPerms(user):
+    for i in range(1,len(user)):
+        if (user[i] == None):
+            continue
+        # this takes the bit in the 2^2 position in binary, if its 1, that means read perms is available
+        dataList =  [int(digit) for digit in str(user[i])]
+        for i in range(len(dataList)):
+            binary_data = '{0:03b}'.format(dataList[i])
+            if int(binary_data[0]) == 1:
+                return True
+    return False
             # start with var set to false, 
             # if one is not blank, set to true 
             # return var
