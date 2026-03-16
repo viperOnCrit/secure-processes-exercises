@@ -38,7 +38,7 @@ def isHas444(user):
     return False
 # - 2.v. The number of users who has read permission for at least one file (test for 555, 444, and 777)
         # (1 is x, 2 is w, 4 is r)
-        # isReadPerms(user)
+    # isReadPerms(user)
             # start with var set to false, 
             # if one is not blank, set to true 
             # return var
