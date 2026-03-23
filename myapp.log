@@ -1,4 +1,7 @@
-2026-03-23 09:20:56,953:This is for the demonstration of workshop 10.
-2026-03-23 09:20:56,953:The calculator application has started...
-2026-03-23 09:20:56,953:The arguments that were provided -> a:2, b:1
-2026-03-23 09:20:56,953:Finished
+2026-03-23 10:30:32,820:logger created
+2026-03-23 10:30:32,820:The calculator application has started...
+2026-03-23 10:30:32,820:running simpleDiv with args a:4, b:2
+2026-03-23 10:30:32,820:running mult with args a:3, b:7
+2026-03-23 10:30:32,820:running add with args a:9, b:10
+2026-03-23 10:30:32,820:running sub with args a:52, b:10
+2026-03-23 10:30:32,820:calc is finished
