@@ -1,0 +1,30 @@
+======================================================================
+FEATURE IMPORTANCE ANALYSIS
+Decision Tree Feature Importance Scores
+======================================================================
+
+Rank   Feature                             Importance Score
+----------------------------------------------------------------------
+11     DIST_REMOTE_TCP_PORT                0.339301
+15     REMOTE_APP_PACKETS                  0.169734
+13     APP_BYTES                           0.112348
+9      WHOIS_UPDATED_DATE                  0.089807
+2      NUMBER_SPECIAL_CHARACTERS           0.058158
+1      URL_LENGTH                          0.049176
+8      WHOIS_REGDATE                       0.034490
+7      WHOIS_STATEPRO                      0.028757
+17     REMOTE_APP_BYTES                    0.026424
+16     SOURCE_APP_BYTES                    0.021577
+4      SERVER                              0.020224
+5      CONTENT_LENGTH                      0.016955
+3      CHARSET                             0.014655
+12     REMOTE_IPS                          0.010925
+18     APP_PACKETS                         0.004420
+14     SOURCE_APP_PACKETS                  0.003049
+6      WHOIS_COUNTRY                       0.000000
+10     TCP_CONVERSATION_EXCHANGE           0.000000
+19     DNS_QUERY_TIMES                     0.000000
+
+======================================================================
+Note: Higher importance scores indicate more influential features
+      for the decision tree classification.

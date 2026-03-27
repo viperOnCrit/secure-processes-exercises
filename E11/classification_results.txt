@@ -1,0 +1,125 @@
+======================================================================
+DECISION TREE CLASSIFICATION RESULTS
+10x10-Fold Cross Validation Results
+======================================================================
+
+Precision (Macro Average):
+  Mean: 0.8176
+  Std:  0.1265
+
+Recall (Macro Average):
+  Mean: 0.7734
+  Std:  0.1662
+
+F1-Score (Macro Average):
+  Mean: 0.7315
+  Std:  0.2257
+
+Accuracy:
+  Mean: 0.8529
+  Std:  0.2246
+
+======================================================================
+Individual Fold Results (100 total folds)
+======================================================================
+
+Fold   1: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold   2: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold   3: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold   4: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold   5: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold   6: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold   7: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold   8: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold   9: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  10: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  11: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  12: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  13: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  14: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  15: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  16: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  17: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  18: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  19: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  20: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  21: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  22: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  23: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  24: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  25: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  26: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  27: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  28: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  29: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  30: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  31: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  32: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  33: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  34: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  35: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  36: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  37: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  38: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  39: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  40: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  41: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  42: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  43: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  44: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  45: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  46: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  47: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  48: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  49: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  50: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  51: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  52: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  53: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  54: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  55: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  56: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  57: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  58: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  59: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  60: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  61: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  62: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  63: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  64: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  65: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  66: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  67: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  68: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  69: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  70: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  71: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  72: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  73: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  74: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  75: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  76: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  77: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  78: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  79: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  80: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  81: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  82: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  83: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  84: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  85: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  86: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  87: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  88: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  89: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold  90: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
+Fold  91: Precision=0.9435, Recall=0.5455, F1=0.5534, Accuracy=0.8883
+Fold  92: Precision=0.8266, Recall=0.9225, F1=0.8649, Accuracy=0.9326
+Fold  93: Precision=0.9312, Recall=0.7695, F1=0.8257, Accuracy=0.9382
+Fold  94: Precision=0.8381, Recall=0.9257, F1=0.8741, Accuracy=0.9382
+Fold  95: Precision=0.8727, Recall=0.8281, F1=0.8484, Accuracy=0.9382
+Fold  96: Precision=0.7666, Recall=0.7666, F1=0.7666, Accuracy=0.8989
+Fold  97: Precision=0.6114, Recall=0.5349, F1=0.5391, Accuracy=0.8708
+Fold  98: Precision=0.8967, Recall=0.9603, F1=0.9251, Accuracy=0.9663
+Fold  99: Precision=0.9254, Recall=0.9428, F1=0.9339, Accuracy=0.9719
+Fold 100: Precision=0.5633, Recall=0.5382, F1=0.1833, Accuracy=0.1854
