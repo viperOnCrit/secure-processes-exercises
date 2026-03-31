@@ -1,0 +1,53 @@
+Fuzzing Error Report
+============================================================
+
+Error #1 (Test #1):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: ''
+------------------------------------------------------------
+Error #2 (Test #2):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'undefined'
+------------------------------------------------------------
+Error #3 (Test #3):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'undef'
+------------------------------------------------------------
+Error #4 (Test #4):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'null'
+------------------------------------------------------------
+Error #5 (Test #5):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'NULL'
+------------------------------------------------------------
+Error #6 (Test #6):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: '(null)'
+------------------------------------------------------------
+Error #7 (Test #7):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'nil'
+------------------------------------------------------------
+Error #8 (Test #8):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'NIL'
+------------------------------------------------------------
+Error #9 (Test #9):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'true'
+------------------------------------------------------------
+Error #10 (Test #10):
+  Exception: TypeError: can't multiply sequence by non-int of type 'str'
+  Input 1: ''
+  Input 2: 'false'
+------------------------------------------------------------
