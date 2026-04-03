@@ -1,0 +1,780 @@
+Test Case 12
+================================================================================
+Configuration:
+  --enable=warning
+  --std=c++11
+  --platform=win64
+  --check-level=exhaustive
+
+Command: cppcheck --enable=warning --std=c++11 --platform=win64 --check-level=exhaustive --quiet HPC-Compiler-Fuzzers
+Return Code: 0
+Duration: 7.31s
+Timestamp: 2026-04-03T12:48:27.018890
+
+================================================================================
+STDOUT:
+
+================================================================================
+STDERR:
+HPC-Compiler-Fuzzers/AdaptiveCppFuzzers/fuzz_sync_elision/target_a/fuzzer_a.cpp:73:17: error: Uninitialized variable: from [legacyUninitvar]
+            if(!from) {from = &*F.begin()->begin();}
+                ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_cond/target_a/fuzzer.cpp:17:37: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+    const int64_t *input_as_int64 = (const int64_t *)data;
+                                    ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:30:22: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+    int *fuzz_rank = (int *)data;
+                     ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:19:5: error: Uninitialized variable: p_local_xstream [legacyUninitvar]
+    ABTI_SETUP_LOCAL_XSTREAM(&p_local_xstream);
+    ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_b/fuzzer.cpp:77:39: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+    lp_ABTI_local->p_xstream->rank = *(int *)data;
+                                      ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_b/fuzzer.cpp:54:5: error: Uninitialized variable: p_local_xstream [legacyUninitvar]
+    ABTI_SETUP_LOCAL_XSTREAM(&p_local_xstream);
+    ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_c/fuzzer.cpp:68:39: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+    lp_ABTI_local->p_xstream->rank = *(int *)data;
+                                      ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/IRUtils.cpp:179:9: error: There is an unknown macro here somewhere. Configuration is required. If HIPSYCL_DEBUG_EXECUTE_WARNING is a macro then please configure it. [unknownMacro]
+        HIPSYCL_DEBUG_EXECUTE_WARNING(llvm::outs()
+        ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/LoopsParallelMarker.cpp:49:7: error: There is an unknown macro here somewhere. Configuration is required. If HIPSYCL_DEBUG_EXECUTE_WARNING is a macro then please configure it. [unknownMacro]
+      HIPSYCL_DEBUG_EXECUTE_WARNING(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/PHIsToAllocas.cpp:86:5: error: There is an unknown macro here somewhere. Configuration is required. If HIPSYCL_DEBUG_EXECUTE_INFO is a macro then please configure it. [unknownMacro]
+    HIPSYCL_DEBUG_EXECUTE_INFO(I->print(llvm::outs()); llvm::outs() << "\n";)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/RemoveBarrierCalls.cpp:40:7: error: syntax error [syntaxError]
+      if (auto LI = llvm::dyn_cast<llvm::LoadInst>(U); LI && LI->user_empty())
+      ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/SubCfgFormation.cpp:57:5: error: syntax error [syntaxError]
+    if (auto *LI = llvm::dyn_cast<llvm::LoadInst>(U); LI && LI->getFunction() == &F)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/SyncDependenceAnalysis.cpp:362:7: error: There is an unknown macro here somewhere. Configuration is required. If LLVM_DEBUG is a macro then please configure it. [unknownMacro]
+      LLVM_DEBUG(dbgs() << "Before next visit:\n"; printDefs(dbgs()));
+      ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/VectorShapeTransformer.cpp:203:9: error: syntax error [syntaxError]
+        if IS_OPAQUE (subT)
+        ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/VectorShapeTransformer.cpp:65:5: error: syntax error [syntaxError]
+    if IS_OPAQUE (PtrTy)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/llvm-to-backend/host/HostKernelWrapperPass.cpp:143:5: error: syntax error [syntaxError]
+    if IS_OPAQUE(ArgArray->getType()) {
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/amdgpu/math.cpp:17:10: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  return (__amdgpu_private T *)gen_pointer;
+         ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:446:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  __acpp_int32 old_i = __acpp_sscp_atomic_load_i32(as, order, scope, (__acpp_int32*)ptr);
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:450:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  } while (!__acpp_sscp_cmp_exch_strong_i32(as, order, order, scope, (__acpp_int32*)ptr, (__acpp_int32*)&old, *(__acpp_int32*)&x));
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:457:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  __acpp_int64 old_i = __acpp_sscp_atomic_load_i64(as, order, scope, (__acpp_int64*)ptr);
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:461:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  } while (!__acpp_sscp_cmp_exch_strong_i64(as, order, order, scope, (__acpp_int64*)ptr, (__acpp_int64*)&old, *(__acpp_int64*)&x));
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:517:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  __acpp_int32 old_i = __acpp_sscp_atomic_load_i32(as, order, scope, (__acpp_int32*)ptr);
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:521:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  } while (!__acpp_sscp_cmp_exch_strong_i32(as, order, order, scope, (__acpp_int32*)ptr, (__acpp_int32*)&old, *(__acpp_int32*)&x));
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:528:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  __acpp_int64 old_i = __acpp_sscp_atomic_load_i64(as, order, scope, (__acpp_int64*)ptr);
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/atomic.cpp:532:70: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+  } while (!__acpp_sscp_cmp_exch_strong_i64(as, order, order, scope, (__acpp_int64*)ptr, (__acpp_int64*)&old, *(__acpp_int64*)&x));
+                                                                     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/ptx/atomic.cpp:39:30: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+      __nvvm_atom_xchg_gen_i((int *)__p, __nv_float_as_int(__v)));
+                             ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/ptx/atomic.cpp:43:34: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+      __nvvm_atom_cta_xchg_gen_i((int *)__p, __nv_float_as_int(__v)));
+                                 ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/ptx/atomic.cpp:47:34: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+      __nvvm_atom_sys_xchg_gen_i((int *)__p, __nv_float_as_int(__v)));
+                                 ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/spirv/atomic.cpp:16:46: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+__spirv_global T* to_global(T* ptr) { return (__spirv_global T*)ptr; }
+                                             ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/spirv/atomic.cpp:19:44: warning: Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast [dangerousTypeCast]
+__spirv_local T* to_local(T* ptr) { return (__spirv_local T*)ptr; }
+                                           ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/runtime/omp/omp_code_object.cpp:118:3: error: syntax error [syntaxError]
+  if (auto result = make_shared_library_from_blob(_module, source, _kernel_cache_path);
+  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/runtime/ze/ze_queue.cpp:413:11: error: Out of bounds access in expression 'evts[i]' because 'evts' is empty. [containerOutOfBounds]
+      evts[i] = static_cast<ze_node_event *>(wait_events[i].get())
+          ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/builtin_remapping.cpp:71:3: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  test<float>();
+  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/circular_global.cpp:23:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/dynamic_function.cpp:31:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/global_constant.cpp:17:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/specialized.cpp:46:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/type_annotation.cpp:42:1: warning: Member variable '__test_kernel1_::_arg' is not initialized in the constructor. [uninitMemberVar]
+make_test_kernel(__test_kernel1_, unannotated_wrapper<int>);
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/type_annotation.cpp:43:1: warning: Member variable '__test_kernel2_::_arg' is not initialized in the constructor. [uninitMemberVar]
+make_test_kernel(__test_kernel2_,
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/type_annotation.cpp:45:1: warning: Member variable '__test_kernel3_::_arg' is not initialized in the constructor. [uninitMemberVar]
+make_test_kernel(__test_kernel3_,
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/type_annotation.cpp:47:1: warning: Member variable '__test_kernel4_::_arg' is not initialized in the constructor. [uninitMemberVar]
+make_test_kernel(
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/type_annotation.cpp:51:1: warning: Member variable '__test_kernel5_::_arg' is not initialized in the constructor. [uninitMemberVar]
+make_test_kernel(
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/type_annotation.cpp:66:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/device_compilation_tests.cpp:29:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(device_compilation_test_suite, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/pstl/pstl_test_suite.hpp:46:37: error: syntax error [syntaxError]
+    __acpp_if_target_host(++counter;)
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/runtime/dag_builder.cpp:23:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(dag_builder, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/runtime/data.cpp:22:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(data, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/runtime/device_manager.cpp:69:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(device_manager, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/accessor.cpp:23:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(accessor_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/atomic.cpp:19:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(atomic_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/buffer.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(buffer_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/extensions.cpp:549:66: error: syntax error [syntaxError]
+    group_size = __acpp_lsize_x * __acpp_lsize_y * __acpp_lsize_z;
+                                                                 ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/fill.cpp:73:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(fill_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_binary_reduce.cpp:21:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_misc.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_reduce.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_scan.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/half.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(half_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/id_range.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(id_range_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/info_queries.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(info_queries, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/interop_handle.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(interop_handle_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/item.cpp:15:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(item_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/kernel_invocation.cpp:14:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(kernel_invocation_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/profiler.cpp:15:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(profiler_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/queue.cpp:18:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(queue_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/reduction.cpp:20:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(reduction_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/reference_semantics.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(reference_semantics, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/relational.cpp:123:37: error: Invalid sqrt() argument nr 1. The value is -1 but the valid values are '0.0:'. [invalidFunctionArg]
+       0.0, 0.0/0.0, 1.0/0.0, sqrt(-1),
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/smoke/task_graph.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(smoke_task_graph_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/sub_group.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(sub_group_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/usm.cpp:22:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(usm_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/vec.cpp:15:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(vec_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha.c:210:32: error: There is an unknown macro here somewhere. Configuration is required. If ElfW is a macro then please configure it. [unknownMacro]
+                               ElfW(Addr) offset, struct link_map *lmap,
+                               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_auxv.c:184:6: warning: Possible null pointer dereference: word [nullPointer]
+    *word = '\0';
+     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_auxv.c:220:37: note: Calling function 'read_word', 2nd argument 'NULL' value is 0
+    line_pos += read_word(line_pos, NULL, 0);
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_auxv.c:184:6: note: Null pointer dereference
+    *word = '\0';
+     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:83:5: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+    error_printf("RTLD_NEXT used in code not dynamically loaded");
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:95:7: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+      debug_printf(3, "Symbol %s not found in the library %s\n", name,
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:100:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(3, "Symbol %s not found in the libraries after caller\n", name);
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:112:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(3, "Trying to re-bind %s from tool %s after dlopen\n",
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:118:5: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+    debug_printf(3,
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:127:5: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+    debug_printf(3, "Still could not prepare binding %s after dlopen\n",
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:139:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(1, "User called dlopen(%s, 0x%x)\n", filename,
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:143:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:147:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(2, "Updating GOT entries for new dlopened libraries\n");
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_dl.c:157:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(1, "User called dlsym(%p, %s)\n", handle, symbol_name);
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:45:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(0, "Gotcha debug initialized at level %d\n", debug_level);
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:85:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->map = map;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:85:3: note: Null pointer dereference
+  newlib->map = map;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:86:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->flags = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:86:3: note: Null pointer dereference
+  newlib->flags = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:87:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->generation = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:87:3: note: Null pointer dereference
+  newlib->generation = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:88:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->next = library_list;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:88:3: note: Null pointer dereference
+  newlib->next = library_list;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:89:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->prev = NULL;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:89:3: note: Null pointer dereference
+  newlib->prev = NULL;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/libc_wrappers.c:513:20: warning: Uninitialized variable: buffer [uninitvar]
+  gotcha_write(fd, buffer, buffer_pos);
+                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/libc_wrappers.c:400:10: note: Assuming condition is false
+  while (*str) {
+         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/libc_wrappers.c:513:20: note: Uninitialized variable: buffer
+  gotcha_write(fd, buffer, buffer_pos);
+                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:65:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(1, "Found no existing tool with name %s\n", tool_name);
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:69:5: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+    error_printf("Failed to malloc tool %s\n", tool_name);  // GCOVR_EXCL_LINE
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:81:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(1, "Created new tool %s\n", tool_name);
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:116:5: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+    error_printf("Could not create hash table for %s\n", tool->tool_name);
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:125:7: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+      error_printf("Could not add hash entry for %s to table for tool %s\n",
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:138:3: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+  debug_printf(2, "Created new binding table of size %d for tool %s\n",
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:171:5: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+    error_printf("Property being examined for nonexistent tool %s\n",
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:187:7: warning: %u in format string (no. 4) requires 'unsigned int' but the argument type is 'signed int'. [invalidPrintfArgType_uint]
+      error_printf("Invalid property being configured on tool %s\n", tool_name);
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:43:19: warning: Either the condition 'cur!=NULL' is redundant or there is possible null pointer dereference: cur. [nullPointerRedundantCheck]
+  if (!tool_equal(cur->next_tool, target)) {
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:39:15: note: Assuming that condition 'cur!=NULL' is not redundant
+  while ((cur != NULL) && (cur->next_tool != NULL) &&
+              ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:43:19: note: Null pointer dereference
+  if (!tool_equal(cur->next_tool, target)) {
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:101:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newbinding [nullPointerOutOfMemory]
+  newbinding->tool = tool;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:42: note: Assuming allocation function fails
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:16: note: Assignment 'newbinding=(struct binding_t*)malloc(sizeof(struct binding_t))', assigned value is 0
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:101:3: note: Null pointer dereference
+  newbinding->tool = tool;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:106:5: warning: If memory allocation fails, then there is a possible null pointer dereference: internal_bindings [nullPointerOutOfMemory]
+    internal_bindings[i].next_binding = NULL;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:49: note: Assuming allocation function fails
+      (struct internal_binding_t *)gotcha_malloc(
+                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:7: note: Assignment 'internal_bindings=(struct internal_binding_t*)malloc(sizeof(struct internal_binding_t)*user_binding_size)', assigned value is 0
+      (struct internal_binding_t *)gotcha_malloc(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:106:5: note: Null pointer dereference
+    internal_bindings[i].next_binding = NULL;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:107:5: warning: If memory allocation fails, then there is a possible null pointer dereference: internal_bindings [nullPointerOutOfMemory]
+    internal_bindings[i].user_binding = &user_binding[i];
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:49: note: Assuming allocation function fails
+      (struct internal_binding_t *)gotcha_malloc(
+                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:7: note: Assignment 'internal_bindings=(struct internal_binding_t*)malloc(sizeof(struct internal_binding_t)*user_binding_size)', assigned value is 0
+      (struct internal_binding_t *)gotcha_malloc(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:107:5: note: Null pointer dereference
+    internal_bindings[i].user_binding = &user_binding[i];
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:109:5: warning: If memory allocation fails, then there is a possible null pointer dereference: internal_bindings [nullPointerOutOfMemory]
+    internal_bindings[i].associated_binding_table = newbinding;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:49: note: Assuming allocation function fails
+      (struct internal_binding_t *)gotcha_malloc(
+                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:7: note: Assignment 'internal_bindings=(struct internal_binding_t*)malloc(sizeof(struct internal_binding_t)*user_binding_size)', assigned value is 0
+      (struct internal_binding_t *)gotcha_malloc(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:109:5: note: Null pointer dereference
+    internal_bindings[i].associated_binding_table = newbinding;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:111:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newbinding [nullPointerOutOfMemory]
+  newbinding->internal_bindings = internal_bindings;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:42: note: Assuming allocation function fails
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:16: note: Assignment 'newbinding=(struct binding_t*)malloc(sizeof(struct binding_t))', assigned value is 0
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:111:3: note: Null pointer dereference
+  newbinding->internal_bindings = internal_bindings;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:112:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newbinding [nullPointerOutOfMemory]
+  newbinding->internal_bindings_size = user_binding_size;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:42: note: Assuming allocation function fails
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:16: note: Assignment 'newbinding=(struct binding_t*)malloc(sizeof(struct binding_t))', assigned value is 0
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:112:3: note: Null pointer dereference
+  newbinding->internal_bindings_size = user_binding_size;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/Caliper.cpp:467:24: warning: Struct 'S_GObject' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+                delete g_ptr;
+                       ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/Caliper.cpp:467:24: warning: Struct 'S_GObject' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+                delete g_ptr;
+                       ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/MetadataTree.cpp:31:5: warning: Struct 'GlobalData' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+    node_blocks = new NodeBlock[num_blocks];
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/MetadataTree.cpp:31:5: warning: Struct 'GlobalData' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+    node_blocks = new NodeBlock[num_blocks];
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/CompressedSnapshotRecord.cpp:145:27: warning: Member variable 'CompressedSnapshotRecord::m_internal_buffer' is not initialized in the constructor. [uninitMemberVar]
+CompressedSnapshotRecord::CompressedSnapshotRecord(size_t len, unsigned char* buf)
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/CompressedSnapshotRecord.cpp:162:27: warning: Member variable 'CompressedSnapshotRecord::m_internal_buffer' is not initialized in the constructor. [uninitMemberVar]
+CompressedSnapshotRecord::CompressedSnapshotRecord(size_t n, const Entry entrylist[]) : CompressedSnapshotRecord()
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/CompressedSnapshotRecord.cpp:158:27: warning: Member variable 'CompressedSnapshotRecord::m_internal_buffer' is not initialized in the constructor. [uninitMemberVar]
+CompressedSnapshotRecord::CompressedSnapshotRecord()
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_c_variant.cpp:299:23: warning: Conversion of string literal "v_1 unpack (int)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_1 unpack (int)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_c_variant.cpp:301:23: warning: Conversion of string literal "v_2 unpack (uint)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_2 unpack (uint)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_c_variant.cpp:303:23: warning: Conversion of string literal "v_3 unpack (str)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_3 unpack (str)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_c_variant.cpp:305:23: warning: Conversion of string literal "v_4 unpack (dbl)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_4 unpack (dbl)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_c_variant.cpp:307:23: warning: Conversion of string literal "v_5 unpack (inv)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_5 unpack (inv)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_c_variant.cpp:309:23: warning: Conversion of string literal "v_6 unpack (type)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_6 unpack (type)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_c_variant.cpp:311:23: warning: Conversion of string literal "v_7 unpack (bool)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_7 unpack (bool)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:236:23: warning: Conversion of string literal "v_1 unpack (int)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_1 unpack (int)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:238:23: warning: Conversion of string literal "v_2 unpack (uint)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_2 unpack (uint)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:240:23: warning: Conversion of string literal "v_3 unpack (string)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_3 unpack (string)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:242:23: warning: Conversion of string literal "v_4 unpack (double)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_4 unpack (double)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:244:23: warning: Conversion of string literal "v_5 unpack (inv)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_5 unpack (inv)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:246:23: warning: Conversion of string literal "v_6 unpack (type)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_6 unpack (type)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:248:23: warning: Conversion of string literal "v_7 unpack (bool)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_7 unpack (bool)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:250:23: warning: Conversion of string literal "v_8 unpack (ptr)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_8 unpack (ptr)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/common/test/test_variant.cpp:252:23: warning: Conversion of string literal "v_9 unpack (int64)" to bool always evaluates to true. [incorrectStringBooleanError]
+    EXPECT_TRUE(ok && "v_9 unpack (int64)");
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/Aggregator.cpp:1538:5: warning: Member variable 'AggregatorImpl::m_select_nested' is not initialized in the constructor. [uninitMemberVar]
+    AggregatorImpl() : m_select_all(false)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/CaliReader.cpp:139:5: warning: Member variable 'CaliReaderImpl::m_num_read' is not initialized in the constructor. [uninitMemberVar]
+    CaliReaderImpl() : m_error { false } {}
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/FormatProcessor.cpp:98:37: warning: Struct 'FormatProcessorImpl' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+    ~FormatProcessorImpl() { delete m_formatter; }
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/FormatProcessor.cpp:98:37: warning: Struct 'FormatProcessorImpl' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+    ~FormatProcessorImpl() { delete m_formatter; }
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/JsonSplitFormatter.cpp:169:5: warning: Member variable 'JsonSplitFormatterImpl::m_select_path' is not initialized in the constructor. [uninitMemberVar]
+    JsonSplitFormatterImpl() : m_select_all(false) {}
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/JsonSplitFormatter.cpp:89:19: warning: Class 'Hierarchy' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+    Hierarchy() : m_root(new HierarchyNode(CALI_INV_ID, "", "")) {}
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/JsonSplitFormatter.cpp:89:19: warning: Class 'Hierarchy' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+    Hierarchy() : m_root(new HierarchyNode(CALI_INV_ID, "", "")) {}
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/JsonSplitFormatter.cpp:107:25: warning: Either the condition '!node' is redundant or there is possible null pointer dereference: parent. [nullPointerRedundantCheck]
+            for (node = parent->first_child(); node && (label != node->label()); node = node->next_sibling())
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/JsonSplitFormatter.cpp:110:17: note: Assuming that condition '!node' is not redundant
+            if (!node) {
+                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/JsonSplitFormatter.cpp:104:37: note: Assignment 'parent=node', assigned value is 0
+            HierarchyNode* parent = node;
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/JsonSplitFormatter.cpp:107:25: note: Null pointer dereference
+            for (node = parent->first_child(); node && (label != node->label()); node = node->next_sibling())
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/SnapshotTree.cpp:177:69: warning: Struct 'SnapshotTreeImpl' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+    SnapshotTreeImpl(const Attribute& attr, const Variant& value) : m_root(new SnapshotTreeNode(attr, value)) {}
+                                                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/SnapshotTree.cpp:177:69: warning: Struct 'SnapshotTreeImpl' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+    SnapshotTreeImpl(const Attribute& attr, const Variant& value) : m_root(new SnapshotTreeNode(attr, value)) {}
+                                                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/TableFormatter.cpp:344:5: warning: Member variable 'TableImpl::m_auto_column' is not initialized in the constructor. [uninitMemberVar]
+    TableImpl() : m_max_column_width(60), m_print_globals(false) {}
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/aggregate/AggregationDB.cpp:132:63: warning: Obsolete function 'alloca' called. [allocaCalled]
+            const Node** node_vec = static_cast<const Node**>(alloca(count * sizeof(const Node*)));
+                                                              ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:88:21: warning: If memory allocation fails, then there is a possible null pointer dereference: full_path [nullPointerOutOfMemory]
+    if (0 == strcmp(full_path, ROOT_PATH)) {
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:160:27: note: Assuming allocation function fails
+        path_copy = strdup(path);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:160:27: note: Assignment 'path_copy=strdup(path)', assigned value is 0
+        path_copy = strdup(path);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:177:37: note: Calling function 'get_mount', 1st argument 'path_copy' value is 0
+    mount_tree_t* mount = get_mount(path_copy, NULL);
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:88:21: note: Null pointer dereference
+    if (0 == strcmp(full_path, ROOT_PATH)) {
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/wrappers.c:910:9: error: va_list 'args' was opened but not closed by va_end(). [va_end_missing]
+        WRAPPER_RETURN(return_val, printf);
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/wrappers.c:961:9: error: va_list 'args' was opened but not closed by va_end(). [va_end_missing]
+        WRAPPER_RETURN(return_val, fprintf);
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/libpfm/Libpfm.cpp:683:5: warning: Member variable 'LibpfmService::libpfm_attribute_types' is not initialized in the constructor. [uninitMemberVarPrivate]
+    LibpfmService(Caliper* c, Channel* chn)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/libpfm/Libpfm.cpp:683:5: warning: Member variable 'LibpfmService::sample_attribute_pointers' is not initialized in the constructor. [uninitMemberVarPrivate]
+    LibpfmService(Caliper* c, Channel* chn)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/libpfm/Libpfm.cpp:683:5: warning: Member variable 'LibpfmService::record_counters' is not initialized in the constructor. [uninitMemberVarPrivate]
+    LibpfmService(Caliper* c, Channel* chn)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/libpfm/Libpfm.cpp:683:5: warning: Member variable 'LibpfmService::enable_sampling' is not initialized in the constructor. [uninitMemberVarPrivate]
+    LibpfmService(Caliper* c, Channel* chn)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/libpfm/perf_util.c:448:9: warning: %d in format string (no. 1) requires 'int' but the argument type is 'unsigned int'. [invalidPrintfArgType_sint]
+        fprintf(fp, "PID:%d TID:%d ", pid.pid, pid.tid);
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/libpfm/perf_util.c:448:9: warning: %d in format string (no. 2) requires 'int' but the argument type is 'unsigned int'. [invalidPrintfArgType_sint]
+        fprintf(fp, "PID:%d TID:%d ", pid.pid, pid.tid);
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiPattern.cpp:190:25: error: Uninitialized variable: info.size [uninitvar]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiPattern.cpp:190:25: error: Uninitialized struct member: info.size [uninitStructMember]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiTracing.cpp:263:25: error: Uninitialized variable: info.size [uninitvar]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiTracing.cpp:263:25: error: Uninitialized struct member: info.size [uninitStructMember]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/papi/Papi.cpp:345:30: warning: Either the condition '!td' is redundant or there is possible null pointer dereference: td. [nullPointerRedundantCheck]
+        for (const auto& p : td->eventsets)
+                             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/papi/Papi.cpp:342:13: note: Assuming that condition '!td' is not redundant
+        if (!td)
+            ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/papi/Papi.cpp:345:30: note: Null pointer dereference
+        for (const auto& p : td->eventsets)
+                             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/topdown/IntelTopdown.cpp:131:14: warning: Member variable 'IntelTopdown::num_ret_computed' is not initialized in the constructor. [uninitMemberVarPrivate]
+    explicit IntelTopdown(std::shared_ptr<topdown::TopdownCalculator>& calculator)
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/topdown/IntelTopdown.cpp:131:14: warning: Member variable 'IntelTopdown::num_ret_skipped' is not initialized in the constructor. [uninitMemberVarPrivate]
+    explicit IntelTopdown(std::shared_ptr<topdown::TopdownCalculator>& calculator)
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/topdown/TopdownCalculator.cpp:43:20: warning: Member variable 'TopdownCalculator::m_top_counters' is not initialized in the constructor. [uninitMemberVar]
+TopdownCalculator::TopdownCalculator(IntelTopdownLevel level) : m_level(level)
+                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/topdown/TopdownCalculator.cpp:43:20: warning: Member variable 'TopdownCalculator::m_all_counters' is not initialized in the constructor. [uninitMemberVar]
+TopdownCalculator::TopdownCalculator(IntelTopdownLevel level) : m_level(level)
+                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/trace/TraceBufferChunk.h:25:66: warning: Class 'TraceBufferChunk' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+    TraceBufferChunk(size_t s) : m_size(s), m_pos(0), m_nrec(0), m_data(new unsigned char[s]), m_next(0) {}
+                                                                 ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/trace/TraceBufferChunk.h:25:66: warning: Class 'TraceBufferChunk' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+    TraceBufferChunk(size_t s) : m_size(s), m_pos(0), m_nrec(0), m_data(new unsigned char[s]), m_next(0) {}
+                                                                 ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/trace/Trace.cpp:44:65: warning: Struct 'TraceBuffer' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+        TraceBuffer(size_t s) : stopped(false), retired(false), chunks(new TraceBufferChunk(s)), next(0), prev(0) {}
+                                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/trace/Trace.cpp:44:65: warning: Struct 'TraceBuffer' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+        TraceBuffer(size_t s) : stopped(false), retired(false), chunks(new TraceBufferChunk(s)), next(0), prev(0) {}
+                                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/validator/validator.cpp:268:50: warning: Class 'ValidatorService' does not have a copy constructor which is recommended since it has dynamic memory/resource management. [noCopyConstructor]
+    ValidatorService(Caliper* c, Channel* chn) : proc_stack(new StackValidator), global_errors(0)
+                                                 ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/validator/validator.cpp:268:50: warning: Class 'ValidatorService' does not have a operator= which is recommended since it has dynamic memory/resource management. [noOperatorEq]
+    ValidatorService(Caliper* c, Channel* chn) : proc_stack(new StackValidator), global_errors(0)
+                                                 ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/tools/util/Args.cpp:215:5: warning: Member variable 'ArgsImpl::m_fail' is not initialized in the constructor. [uninitMemberVar]
+    ArgsImpl(const Args::Table table[]) { add_table(table); }
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:25:9: warning: If memory allocation fails, then there is a possible null pointer dereference: array [nullPointerOutOfMemory]
+        array[i] = initial_value;
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:23:27: note: Assuming allocation function fails
+    T* array = (T*) malloc(sizeof(T) * data_size);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:23:16: note: Assignment 'array=(T*)malloc(sizeof(T)*data_size)', assigned value is 0
+    T* array = (T*) malloc(sizeof(T) * data_size);
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:25:9: note: Null pointer dereference
+        array[i] = initial_value;
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:82:5: error: Common realloc mistake: 'R' nulled but not freed upon failure [memleakOnRealloc]
+    R      = (int*) realloc(R, sizeof(int) * 42);
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:21:38: error: If memory allocation fails: overflow in pointer arithmetic, NULL pointer is subtracted. [nullPointerArithmeticOutOfMemory]
+    int*           ptr_outside = ptr - 1;
+                                     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:27: note: Assuming allocation function fails
+    int* A = (int*) malloc(sizeof(int) * 42);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:14: note: Assignment 'A=(int*)malloc(sizeof(int)*42)', assigned value is 0
+    int* A = (int*) malloc(sizeof(int) * 42);
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:85:21: note: Calling function 'test_allocation', 1st argument 'A' value is 0
+    test_allocation(A, sizeof(int) * 42);
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:21:38: note: Null pointer subtraction
+    int*           ptr_outside = ptr - 1;
+                                     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:29:23: error: If memory allocation fails: pointer addition with NULL pointer. [nullPointerArithmeticOutOfMemory]
+    ptr_inside  = ptr + size - 1;
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:27: note: Assuming allocation function fails
+    int* A = (int*) malloc(sizeof(int) * 42);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:14: note: Assignment 'A=(int*)malloc(sizeof(int)*42)', assigned value is 0
+    int* A = (int*) malloc(sizeof(int) * 42);
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:85:21: note: Calling function 'test_allocation', 1st argument 'A' value is 0
+    test_allocation(A, sizeof(int) * 42);
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:29:23: note: Null pointer addition
+    ptr_inside  = ptr + size - 1;
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:30:23: error: If memory allocation fails: pointer addition with NULL pointer. [nullPointerArithmeticOutOfMemory]
+    ptr_outside = ptr + size;
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:27: note: Assuming allocation function fails
+    int* A = (int*) malloc(sizeof(int) * 42);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:14: note: Assignment 'A=(int*)malloc(sizeof(int)*42)', assigned value is 0
+    int* A = (int*) malloc(sizeof(int) * 42);
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:85:21: note: Calling function 'test_allocation', 1st argument 'A' value is 0
+    test_allocation(A, sizeof(int) * 42);
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:30:23: note: Null pointer addition
+    ptr_outside = ptr + size;
+                      ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: error: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream' [ctuOneDefinitionRuleViolation]
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_b/fuzzer.cpp:9:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct ABTI_xstream {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: error: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream' [ctuOneDefinitionRuleViolation]
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_c/fuzzer.cpp:9:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct ABTI_xstream {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: error: The one definition rule is violated, different classes/structs have the same name 'S' [ctuOneDefinitionRuleViolation]
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/circular_global.cpp:14:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: error: The one definition rule is violated, different classes/structs have the same name 'S' [ctuOneDefinitionRuleViolation]
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/multi_ptr.cpp:121:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-annotation-perftest.cpp:50:1: error: The one definition rule is violated, different classes/structs have the same name 'Config' [ctuOneDefinitionRuleViolation]
+struct Config {
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-flush-perftest.cpp:30:1: note: The one definition rule is violated, different classes/structs have the same name 'Config'
+struct Config {
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-annotation-perftest.cpp:50:1: note: The one definition rule is violated, different classes/structs have the same name 'Config'
+struct Config {
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:88:21: warning: If memory allocation fails, then there is a possible null pointer dereference: full_path [ctunullpointerOutOfMemory]
+    if (0 == strcmp(full_path, ROOT_PATH)) {
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:135:40: note: Assuming allocation function fails
+    char*         path_copy    = strdup(full_path);
+                                       ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:135:40: note: Assignment 'path_copy=strdup(full_path)', assigned value is 0
+    char*         path_copy    = strdup(full_path);
+                                       ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:136:43: note: Calling function get_mount, 1st argument is null
+    mount_tree_t* parent_mount = get_mount(path_copy, &name);
+                                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:88:21: note: Dereferencing argument full_path that is null
+    if (0 == strcmp(full_path, ROOT_PATH)) {
+                    ^

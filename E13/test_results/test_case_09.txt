@@ -1,0 +1,558 @@
+Test Case 9
+================================================================================
+Configuration:
+  --enable=performance
+  --std=c++03
+  --platform=win64
+  --check-level=exhaustive
+
+Command: cppcheck --enable=performance --std=c++03 --platform=win64 --check-level=exhaustive --quiet HPC-Compiler-Fuzzers
+Return Code: 0
+Duration: 6.30s
+Timestamp: 2026-04-03T12:48:06.239260
+
+================================================================================
+STDOUT:
+
+================================================================================
+STDERR:
+HPC-Compiler-Fuzzers/AdaptiveCppFuzzers/fuzz_sync_elision/target_a/fuzzer_a.cpp:73:17: error: Uninitialized variable: from [legacyUninitvar]
+            if(!from) {from = &*F.begin()->begin();}
+                ^
+HPC-Compiler-Fuzzers/AdaptiveCppFuzzers/fuzz_target_separation_pass/target_a/fuzzer.cpp:18:5: performance: Variable 'Start' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+    Start = std::chrono::high_resolution_clock::now();;
+    ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:19:5: error: Uninitialized variable: p_local_xstream [legacyUninitvar]
+    ABTI_SETUP_LOCAL_XSTREAM(&p_local_xstream);
+    ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_b/fuzzer.cpp:54:5: error: Uninitialized variable: p_local_xstream [legacyUninitvar]
+    ABTI_SETUP_LOCAL_XSTREAM(&p_local_xstream);
+    ^
+HPC-Compiler-Fuzzers/CaliperFuzzers/fuzz_config_manager/target_b/fuzzer.cpp:7:106: performance: Function parameter 'v' should be passed by const reference. [passedByValue]
+std::string find_or(const std::map<std::string, std::string>& m, const std::string& k, const std::string v = "")
+                                                                                                         ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/IRUtils.cpp:179:9: error: There is an unknown macro here somewhere. Configuration is required. If HIPSYCL_DEBUG_EXECUTE_WARNING is a macro then please configure it. [unknownMacro]
+        HIPSYCL_DEBUG_EXECUTE_WARNING(llvm::outs()
+        ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/LoopsParallelMarker.cpp:49:7: error: There is an unknown macro here somewhere. Configuration is required. If HIPSYCL_DEBUG_EXECUTE_WARNING is a macro then please configure it. [unknownMacro]
+      HIPSYCL_DEBUG_EXECUTE_WARNING(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/PHIsToAllocas.cpp:86:5: error: There is an unknown macro here somewhere. Configuration is required. If HIPSYCL_DEBUG_EXECUTE_INFO is a macro then please configure it. [unknownMacro]
+    HIPSYCL_DEBUG_EXECUTE_INFO(I->print(llvm::outs()); llvm::outs() << "\n";)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/RemoveBarrierCalls.cpp:40:7: error: syntax error [syntaxError]
+      if (auto LI = llvm::dyn_cast<llvm::LoadInst>(U); LI && LI->user_empty())
+      ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/SubCfgFormation.cpp:57:5: error: syntax error [syntaxError]
+    if (auto *LI = llvm::dyn_cast<llvm::LoadInst>(U); LI && LI->getFunction() == &F)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/SyncDependenceAnalysis.cpp:362:7: error: There is an unknown macro here somewhere. Configuration is required. If LLVM_DEBUG is a macro then please configure it. [unknownMacro]
+      LLVM_DEBUG(dbgs() << "Before next visit:\n"; printDefs(dbgs()));
+      ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/VectorShapeTransformer.cpp:203:9: error: syntax error [syntaxError]
+        if IS_OPAQUE (subT)
+        ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/cbs/VectorShapeTransformer.cpp:65:5: error: syntax error [syntaxError]
+    if IS_OPAQUE (PtrTy)
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/llvm-to-backend/amdgpu/LLVMToAmdgpu.cpp:194:30: performance: Ineffective call of function 'substr' because a prefix of the string is assigned to itself. Use resize() or pop_back() instead. [uselessCallsSubstr]
+          CurrentComponent = CurrentComponent.substr(0, CurrentComponent.size() - 1);
+                             ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/llvm-to-backend/host/HostKernelWrapperPass.cpp:143:5: error: syntax error [syntaxError]
+    if IS_OPAQUE(ArgArray->getType()) {
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/reflection/IntrospectStructPass.cpp:225:30: error: syntax error [syntaxError]
+              [[maybe_unused]] llvm::StoreInst *S =
+                             ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/compiler/sscp/TargetSeparationPass.cpp:54:5: performance: Variable 'Start' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+    Start = std::chrono::high_resolution_clock::now();;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/libkernel/sscp/host/barrier.cpp:13:32: error: syntax error [syntaxError]
+extern "C" [[clang::convergent]] void __acpp_cbs_barrier();
+                               ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/runtime/kernel_configuration.cpp:20:5: performance: Variable '_options' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+    _options =  {
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/runtime/kernel_configuration.cpp:33:5: performance: Variable '_flags' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+    _flags = {
+    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/runtime/omp/omp_code_object.cpp:118:3: error: syntax error [syntaxError]
+  if (auto result = make_shared_library_from_blob(_module, source, _kernel_cache_path);
+  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/src/runtime/ze/ze_queue.cpp:413:11: error: Out of bounds access in expression 'evts[i]' because 'evts' is empty. [containerOutOfBounds]
+      evts[i] = static_cast<ze_node_event *>(wait_events[i].get())
+          ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/builtin_remapping.cpp:71:3: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  test<float>();
+  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/circular_global.cpp:23:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/dynamic_function.cpp:31:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/global_constant.cpp:17:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/specialized.cpp:46:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/type_annotation.cpp:66:19: error: Unhandled exception thrown in function that is an entry point. [throwInEntryPoint]
+  sycl::queue q = get_queue();
+                  ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/device_compilation_tests.cpp:29:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(device_compilation_test_suite, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/pstl/pstl_test_suite.hpp:46:37: error: syntax error [syntaxError]
+    __acpp_if_target_host(++counter;)
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/runtime/dag_builder.cpp:23:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(dag_builder, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/runtime/data.cpp:22:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(data, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/runtime/device_manager.cpp:69:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(device_manager, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/accessor.cpp:23:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(accessor_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/atomic.cpp:19:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(atomic_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/buffer.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(buffer_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/sycl_test_suite.hpp:39:6: error: syntax error [syntaxError]
+auto make_test_value(const T<1>& a, const T<2>& b, const T<3>& c) {
+     ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/extensions.cpp:549:66: error: syntax error [syntaxError]
+    group_size = __acpp_lsize_x * __acpp_lsize_y * __acpp_lsize_z;
+                                                                 ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/fill.cpp:73:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(fill_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_binary_reduce.cpp:21:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_misc.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_reduce.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/group_functions/group_functions_scan.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(group_functions_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/half.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(half_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/id_range.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(id_range_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/info_queries.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(info_queries, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/interop_handle.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(interop_handle_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/item.cpp:15:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(item_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/kernel_invocation.cpp:14:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(kernel_invocation_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/math.cpp:98:8: error: syntax error [syntaxError]
+  auto get_math_input(const vec<DT, 16> &v) {
+       ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/profiler.cpp:15:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(profiler_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/queue.cpp:18:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(queue_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/reference_semantics.cpp:17:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(reference_semantics, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/relational.cpp:123:37: error: Invalid sqrt() argument nr 1. The value is -1 but the valid values are '0.0:'. [invalidFunctionArg]
+       0.0, 0.0/0.0, 1.0/0.0, sqrt(-1),
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/smoke/task_graph.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(smoke_task_graph_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/sub_group.cpp:16:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(sub_group_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/usm.cpp:22:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(usm_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/vec.cpp:15:1: error: There is an unknown macro here somewhere. Configuration is required. If BOOST_FIXTURE_TEST_SUITE is a macro then please configure it. [unknownMacro]
+BOOST_FIXTURE_TEST_SUITE(vec_tests, reset_device_fixture)
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha.c:210:32: error: There is an unknown macro here somewhere. Configuration is required. If ElfW is a macro then please configure it. [unknownMacro]
+                               ElfW(Addr) offset, struct link_map *lmap,
+                               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_auxv.c:184:6: warning: Possible null pointer dereference: word [nullPointer]
+    *word = '\0';
+     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_auxv.c:220:37: note: Calling function 'read_word', 2nd argument 'NULL' value is 0
+    line_pos += read_word(line_pos, NULL, 0);
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_auxv.c:184:6: note: Null pointer dereference
+    *word = '\0';
+     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:85:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->map = map;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:85:3: note: Null pointer dereference
+  newlib->map = map;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:86:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->flags = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:86:3: note: Null pointer dereference
+  newlib->flags = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:87:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->generation = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:87:3: note: Null pointer dereference
+  newlib->generation = 0;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:88:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->next = library_list;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:88:3: note: Null pointer dereference
+  newlib->next = library_list;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:89:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newlib [nullPointerOutOfMemory]
+  newlib->prev = NULL;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assuming allocation function fails
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:84:36: note: Assignment 'newlib=malloc(sizeof(struct library_t))', assigned value is 0
+  library_t *newlib = gotcha_malloc(sizeof(library_t));
+                                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/gotcha_utils.c:89:3: note: Null pointer dereference
+  newlib->prev = NULL;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/libc_wrappers.c:513:20: warning: Uninitialized variable: buffer [uninitvar]
+  gotcha_write(fd, buffer, buffer_pos);
+                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/libc_wrappers.c:400:10: note: Assuming condition is false
+  while (*str) {
+         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/libc_wrappers.c:513:20: note: Uninitialized variable: buffer
+  gotcha_write(fd, buffer, buffer_pos);
+                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:101:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newbinding [nullPointerOutOfMemory]
+  newbinding->tool = tool;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:42: note: Assuming allocation function fails
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:16: note: Assignment 'newbinding=(struct binding_t*)malloc(sizeof(struct binding_t))', assigned value is 0
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:101:3: note: Null pointer dereference
+  newbinding->tool = tool;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:106:5: warning: If memory allocation fails, then there is a possible null pointer dereference: internal_bindings [nullPointerOutOfMemory]
+    internal_bindings[i].next_binding = NULL;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:49: note: Assuming allocation function fails
+      (struct internal_binding_t *)gotcha_malloc(
+                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:7: note: Assignment 'internal_bindings=(struct internal_binding_t*)malloc(sizeof(struct internal_binding_t)*user_binding_size)', assigned value is 0
+      (struct internal_binding_t *)gotcha_malloc(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:106:5: note: Null pointer dereference
+    internal_bindings[i].next_binding = NULL;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:107:5: warning: If memory allocation fails, then there is a possible null pointer dereference: internal_bindings [nullPointerOutOfMemory]
+    internal_bindings[i].user_binding = &user_binding[i];
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:49: note: Assuming allocation function fails
+      (struct internal_binding_t *)gotcha_malloc(
+                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:7: note: Assignment 'internal_bindings=(struct internal_binding_t*)malloc(sizeof(struct internal_binding_t)*user_binding_size)', assigned value is 0
+      (struct internal_binding_t *)gotcha_malloc(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:107:5: note: Null pointer dereference
+    internal_bindings[i].user_binding = &user_binding[i];
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:109:5: warning: If memory allocation fails, then there is a possible null pointer dereference: internal_bindings [nullPointerOutOfMemory]
+    internal_bindings[i].associated_binding_table = newbinding;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:49: note: Assuming allocation function fails
+      (struct internal_binding_t *)gotcha_malloc(
+                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:103:7: note: Assignment 'internal_bindings=(struct internal_binding_t*)malloc(sizeof(struct internal_binding_t)*user_binding_size)', assigned value is 0
+      (struct internal_binding_t *)gotcha_malloc(
+      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:109:5: note: Null pointer dereference
+    internal_bindings[i].associated_binding_table = newbinding;
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:111:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newbinding [nullPointerOutOfMemory]
+  newbinding->internal_bindings = internal_bindings;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:42: note: Assuming allocation function fails
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:16: note: Assignment 'newbinding=(struct binding_t*)malloc(sizeof(struct binding_t))', assigned value is 0
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:111:3: note: Null pointer dereference
+  newbinding->internal_bindings = internal_bindings;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:112:3: warning: If memory allocation fails, then there is a possible null pointer dereference: newbinding [nullPointerOutOfMemory]
+  newbinding->internal_bindings_size = user_binding_size;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:42: note: Assuming allocation function fails
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:100:16: note: Assignment 'newbinding=(struct binding_t*)malloc(sizeof(struct binding_t))', assigned value is 0
+  newbinding = (binding_t *)gotcha_malloc(sizeof(binding_t));
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/ext/gotcha/src/tool.c:112:3: note: Null pointer dereference
+  newbinding->internal_bindings_size = user_binding_size;
+  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/ConfigManager.cpp:91:44: performance: Function 'get_config_specs()' should return member 'm_configs' by const reference. [returnByReference]
+    std::vector<ConfigManager::ConfigInfo> get_config_specs() const { return m_configs; }
+                                           ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/ConfigManager.cpp:528:17: performance: Function 'error_msg()' should return member 'm_error_msg' by const reference. [returnByReference]
+    std::string error_msg() const { return m_error_msg; }
+                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/ConfigManager.cpp:153:106: performance: Function parameter 'v' should be passed by const reference. [passedByValue]
+std::string find_or(const std::map<std::string, std::string>& m, const std::string& k, const std::string v = "")
+                                                                                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/RegionFilter.cpp:29:17: performance: Function 'error_msg()' should return member 'm_error_msg' by const reference. [returnByReference]
+    std::string error_msg() const { return m_error_msg; }
+                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/controllers/SpotController.cpp:310:18: performance: Passing the result of c_str() to a function that takes std::string as argument no. 3 is slow and redundant. [stlcstrParam]
+            tsc->timeseries_local_aggregation(c, m_db, name.c_str(), std::max(blocksize, 1), cross_agg);
+                 ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/caliper/test/test_configmanager.cpp:141:67: performance: Function parameter 'list' should be passed by const reference. [passedByValue]
+    bool enabled_opts_list_matches(const std::vector<std::string> list)
+                                                                  ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/CalQLParser.cpp:628:45: performance: Function parameter 'w' should be passed by const reference. [passedByValue]
+    void parse_clause_from_word(std::string w, std::istream& is)
+                                            ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/reader/TableFormatter.cpp:40:40: performance: Function parameter 'alias' should be passed by const reference. [passedByValue]
+            const std::string          alias,
+                                       ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/LoopStatistics.cpp:73:9: performance: Variable 'm_iter_duration_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        m_iter_duration_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/event/EventTrigger.cpp:279:9: performance: Variable 'region_count_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        region_count_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/event/EventTrigger.cpp:102:31: performance: Range variable 'setup' should be declared as const reference. [iterateByValue]
+        for (evt_attr_setup_t setup : evt_attr_setup) {
+                              ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:88:21: warning: If memory allocation fails, then there is a possible null pointer dereference: full_path [nullPointerOutOfMemory]
+    if (0 == strcmp(full_path, ROOT_PATH)) {
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:160:27: note: Assuming allocation function fails
+        path_copy = strdup(path);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:160:27: note: Assignment 'path_copy=strdup(path)', assigned value is 0
+        path_copy = strdup(path);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:177:37: note: Calling function 'get_mount', 1st argument 'path_copy' value is 0
+    mount_tree_t* mount = get_mount(path_copy, NULL);
+                                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/mount_tree.c:88:21: note: Null pointer dereference
+    if (0 == strcmp(full_path, ROOT_PATH)) {
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/wrappers.c:910:9: error: va_list 'args' was opened but not closed by va_end(). [va_end_missing]
+        WRAPPER_RETURN(return_val, printf);
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/io/CurIOus/src/wrappers.c:961:9: error: va_list 'args' was opened but not closed by va_end(). [va_end_missing]
+        WRAPPER_RETURN(return_val, fprintf);
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/kokkos/KokkosLookup.cpp:258:58: performance: Function parameter 'handle' should be passed by const reference. [passedByValue]
+    void kokkos_allocate(const cali::kokkos::SpaceHandle handle, const char* name, const void* const ptr, size_t size)
+                                                         ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/kokkos/KokkosLookup.cpp:327:97: performance: Function parameter 'handle' should be passed by const reference. [passedByValue]
+                                                                const cali::kokkos::SpaceHandle handle,
+                                                                                                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/libpfm/Libpfm.cpp:685:9: performance: Variable 'libpfm_event_name_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        libpfm_event_name_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/memusage/MemStatService.cpp:75:9: performance: Variable 'm_vmsize_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        m_vmsize_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/monitor/ThreadMonitor.cpp:118:9: performance: Variable 'monitor_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        monitor_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/monitor/Timeseries.cpp:90:9: performance: Variable 'm_timestamp_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        m_timestamp_attr =
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiPattern.cpp:190:25: error: Uninitialized variable: info.size [uninitvar]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiPattern.cpp:190:25: error: Uninitialized struct member: info.size [uninitStructMember]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiTracing.cpp:263:25: error: Uninitialized variable: info.size [uninitvar]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/mpiwrap/MpiTracing.cpp:263:25: error: Uninitialized struct member: info.size [uninitStructMember]
+        req_map[*req] = info;
+                        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/papi/Papi.cpp:379:9: performance: Variable 'm_thread_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        m_thread_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/pcp/PcpMemory.cpp:129:9: performance: Variable 'rd_result_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        rd_result_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/services/validator/validator.cpp:270:9: performance: Variable 'thread_stack_attr' is assigned in constructor body. Consider performing initialization in initialization list. [useInitializationList]
+        thread_stack_attr = c->create_attribute(
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/tools/cali-query/query_common.h:42:17: performance: Function 'error_msg()' should return member 'm_error_msg' by const reference. [returnByReference]
+    std::string error_msg() const { return m_error_msg; }
+                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/tools/mpi-caliquery/mpi-caliquery.cpp:159:28: performance: Range variable 'entry' should be declared as const reference. [iterateByValue]
+    for (const std::string entry : config_list) {
+                           ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/tools/util/Args.h:58:17: performance: Function 'program_name()' should return member 'm_programname' by const reference. [returnByReference]
+    std::string program_name() const;
+                ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/src/tools/util/Args.cpp:164:20: performance: Function 'arguments()' should return member 'm_arguments' by const reference. [returnByReference]
+    vector<string> arguments() const { return m_arguments; }
+                   ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:25:9: warning: If memory allocation fails, then there is a possible null pointer dereference: array [nullPointerOutOfMemory]
+        array[i] = initial_value;
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:23:27: note: Assuming allocation function fails
+    T* array = (T*) malloc(sizeof(T) * data_size);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:23:16: note: Assignment 'array=(T*)malloc(sizeof(T)*data_size)', assigned value is 0
+    T* array = (T*) malloc(sizeof(T) * data_size);
+               ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-wrap.cpp:25:9: note: Null pointer dereference
+        array[i] = initial_value;
+        ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:82:5: error: Common realloc mistake: 'R' nulled but not freed upon failure [memleakOnRealloc]
+    R      = (int*) realloc(R, sizeof(int) * 42);
+    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:21:38: error: If memory allocation fails: overflow in pointer arithmetic, NULL pointer is subtracted. [nullPointerArithmeticOutOfMemory]
+    int*           ptr_outside = ptr - 1;
+                                     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:27: note: Assuming allocation function fails
+    int* A = (int*) malloc(sizeof(int) * 42);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:14: note: Assignment 'A=(int*)malloc(sizeof(int)*42)', assigned value is 0
+    int* A = (int*) malloc(sizeof(int) * 42);
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:85:21: note: Calling function 'test_allocation', 1st argument 'A' value is 0
+    test_allocation(A, sizeof(int) * 42);
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:21:38: note: Null pointer subtraction
+    int*           ptr_outside = ptr - 1;
+                                     ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:29:23: error: If memory allocation fails: pointer addition with NULL pointer. [nullPointerArithmeticOutOfMemory]
+    ptr_inside  = ptr + size - 1;
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:27: note: Assuming allocation function fails
+    int* A = (int*) malloc(sizeof(int) * 42);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:14: note: Assignment 'A=(int*)malloc(sizeof(int)*42)', assigned value is 0
+    int* A = (int*) malloc(sizeof(int) * 42);
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:85:21: note: Calling function 'test_allocation', 1st argument 'A' value is 0
+    test_allocation(A, sizeof(int) * 42);
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:29:23: note: Null pointer addition
+    ptr_inside  = ptr + size - 1;
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:30:23: error: If memory allocation fails: pointer addition with NULL pointer. [nullPointerArithmeticOutOfMemory]
+    ptr_outside = ptr + size;
+                      ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:27: note: Assuming allocation function fails
+    int* A = (int*) malloc(sizeof(int) * 42);
+                          ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:79:14: note: Assignment 'A=(int*)malloc(sizeof(int)*42)', assigned value is 0
+    int* A = (int*) malloc(sizeof(int) * 42);
+             ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:85:21: note: Calling function 'test_allocation', 1st argument 'A' value is 0
+    test_allocation(A, sizeof(int) * 42);
+                    ^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/ci_app_tests/ci_test_alloc_hooks.c:30:23: note: Null pointer addition
+    ptr_outside = ptr + size;
+                      ^
+HPC-Compiler-Fuzzers/misc/TemplateDemo.cpp:5:14: performance: Function parameter 'val' should be passed by const reference. [passedByValue]
+void Print(T val)
+             ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: error: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream' [ctuOneDefinitionRuleViolation]
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_b/fuzzer.cpp:9:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct ABTI_xstream {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: error: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream' [ctuOneDefinitionRuleViolation]
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_c/fuzzer.cpp:9:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct ABTI_xstream {
+        ^
+HPC-Compiler-Fuzzers/ArgobotsFuzzers/fuzz_stream/target_a/fuzzer.cpp:6:9: note: The one definition rule is violated, different classes/structs have the same name 'ABTI_xstream'
+typedef struct {
+        ^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: error: The one definition rule is violated, different classes/structs have the same name 'S' [ctuOneDefinitionRuleViolation]
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/sscp/circular_global.cpp:14:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: error: The one definition rule is violated, different classes/structs have the same name 'S' [ctuOneDefinitionRuleViolation]
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/sycl/multi_ptr.cpp:121:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/adaptivecpp-src/tests/compiler/reflection/introspect_struct.cpp:25:1: note: The one definition rule is violated, different classes/structs have the same name 'S'
+struct S {
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-annotation-perftest.cpp:50:1: error: The one definition rule is violated, different classes/structs have the same name 'Config' [ctuOneDefinitionRuleViolation]
+struct Config {
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-flush-perftest.cpp:30:1: note: The one definition rule is violated, different classes/structs have the same name 'Config'
+struct Config {
+^
+HPC-Compiler-Fuzzers/build/_deps/caliper-src/test/cali-annotation-perftest.cpp:50:1: note: The one definition rule is violated, different classes/structs have the same name 'Config'
+struct Config {
+^
