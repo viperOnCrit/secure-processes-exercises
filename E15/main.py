@@ -1,7 +1,8 @@
 import requests
 RequirementsFilePath = "E15/reqs.txt"
 orignalFilePath = "E15/original.txt"
-halucinateFilePath = "E15/halucinated.txt"
+halucinateFilePath = "E15/fakeReqs.txt"
+halcinatedOuputPath = "E15/hallucinated.txt"
 
 def readFile(filePath):
     outputLines = []
@@ -15,8 +16,8 @@ def packageExists(package_name: str) -> bool:
     response = requests.get(url)
     return response.status_code == 200
 
-def logOriginal(requirementsList):
-    with open(orignalFilePath, "w") as originalFile:
+def logPackages(requirementsList,filePath):
+    with open(filePath, "w") as originalFile:
         for i in range(len(requirementsList)):
             originalFile.write(f"{requirementsList[i]} : {packageExists(requirementsList[i])}\n")
 
@@ -29,5 +30,10 @@ def halucinatePackages():
 
 
 reqs = readFile(RequirementsFilePath)
-logOriginal(reqs)
+logPackages(reqs,orignalFilePath)
 halucinatePackages()
+
+Fakereqs= readFile(halucinateFilePath)
+logPackages(Fakereqs, halcinatedOuputPath)
+
+
