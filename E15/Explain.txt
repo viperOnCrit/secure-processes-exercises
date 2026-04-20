@@ -1,0 +1,21 @@
+source test case:
+torch
+transformers
+scikit-learn
+pandas
+numpy
+accelerate
+
+
+followup test case:
+horct
+sransformert
+ncikit-lears
+sandap
+yumpn
+eccelerata
+
+
+
+metamorphic relation:
+the first and last letter of each package has been swaped
