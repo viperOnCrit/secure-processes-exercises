@@ -1,5 +1,6 @@
-quorble : False
-fizzmap : False
-snerge : False
-plaxon : False
-driftcache : False
+horct : False
+sransformert : False
+ncikit-lears : False
+sandap : False
+yumpn : False
+eccelerata : False
