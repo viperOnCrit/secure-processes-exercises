@@ -321,6 +321,6 @@ def checkFlow(data, code):
 
 
 if __name__=='__main__':
-    input_program = 'calc.py' 
+    input_program = 'E7/calc.py' 
     data2track    = -100
     print(checkFlow(data2track, input_program))
